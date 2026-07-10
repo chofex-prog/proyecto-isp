@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Cliente - ISP Clientes{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Registrar Nuevo Cliente</h2>
+    <form method="POST" action="{{ url_for('nuevo_cliente') }}">
+        <div class="form-group">
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Perez">
+        </div>
+
+        <div class="form-group">
+            <label for="direccion">Direccion:</label>
+            <input type="text" id="direccion" name="direccion" required placeholder="Ej: Av. Principal 123">
+        </div>
+
+        <div class="form-group">
+            <label for="telefono">Telefono:</label>
+            <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 555-1234">
+        </div>
+
+        <div class="form-group">
+            <label for="plan">Plan contratado:</label>
+            <select id="plan" name="plan" required>
+                <option value="">-- Seleccione un plan --</option>
+                <option value="Basico 10Mbps">Basico 10Mbps</option>
+                <option value="Estandar 30Mbps">Estandar 30Mbps</option>
+                <option value="Premium 60Mbps">Premium 60Mbps</option>
+                <option value="Empresarial 100Mbps">Empresarial 100Mbps</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar Cliente</button>
+            <a href="{{ url_for('listar_clientes') }}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
